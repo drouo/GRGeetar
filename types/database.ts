@@ -51,13 +51,55 @@ export type TeacherWithProfile = TeacherProfile & {
   profile: Profile
 }
 
+export type ProfileInsert = Omit<Profile, 'id' | 'created_at' | 'updated_at'> & {
+  id?: string
+  created_at?: string
+  updated_at?: string
+}
+export type ProfileUpdate = Partial<Omit<Profile, 'id' | 'user_id' | 'created_at' | 'updated_at'>>
+
+export type TeacherProfileInsert = Omit<TeacherProfile, 'id'> & { id?: string }
+export type TeacherProfileUpdate = Partial<Omit<TeacherProfile, 'id' | 'profile_id'>>
+
+export type StudentProfileInsert = Omit<StudentProfile, 'id'> & { id?: string }
+export type StudentProfileUpdate = Partial<Omit<StudentProfile, 'id' | 'profile_id'>>
+
+export type ContactRequestInsert = Omit<ContactRequest, 'id' | 'status' | 'created_at'> & {
+  id?: string
+  status?: 'pending' | 'viewed' | 'responded'
+  created_at?: string
+}
+export type ContactRequestUpdate = Partial<Pick<ContactRequest, 'status'>>
+
 export type Database = {
   public: {
     Tables: {
-      profiles: { Row: Profile; Insert: Partial<Profile>; Update: Partial<Profile> }
-      teacher_profiles: { Row: TeacherProfile; Insert: Partial<TeacherProfile>; Update: Partial<TeacherProfile> }
-      student_profiles: { Row: StudentProfile; Insert: Partial<StudentProfile>; Update: Partial<StudentProfile> }
-      contact_requests: { Row: ContactRequest; Insert: Partial<ContactRequest>; Update: Partial<ContactRequest> }
+      profiles: {
+        Row: Profile
+        Insert: ProfileInsert
+        Update: ProfileUpdate
+        Relationships: []
+      }
+      teacher_profiles: {
+        Row: TeacherProfile
+        Insert: TeacherProfileInsert
+        Update: TeacherProfileUpdate
+        Relationships: []
+      }
+      student_profiles: {
+        Row: StudentProfile
+        Insert: StudentProfileInsert
+        Update: StudentProfileUpdate
+        Relationships: []
+      }
+      contact_requests: {
+        Row: ContactRequest
+        Insert: ContactRequestInsert
+        Update: ContactRequestUpdate
+        Relationships: []
+      }
     }
+    Views: Record<string, never>
+    Functions: Record<string, never>
   }
 }
