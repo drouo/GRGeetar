@@ -128,3 +128,26 @@
     @apply font-sans;
   }
 }
+
+/* GRGeetar design system custom properties */
+:root {
+  --grgeetar-background: #0a0a0a;
+  --grgeetar-surface: #141414;
+  --grgeetar-surface-2: #1c1c1c;
+  --grgeetar-border: #27272a;
+  --grgeetar-accent: #F59E0B;
+  --grgeetar-accent-hover: #D97706;
+  --grgeetar-text-primary: #ffffff;
+  --grgeetar-text-secondary: #a1a1aa;
+  --grgeetar-text-muted: #52525b;
+  --grgeetar-green: #10b981;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
