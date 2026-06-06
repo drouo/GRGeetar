@@ -1,7 +1,5 @@
 import { Resend } from 'resend'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 function escapeHtml(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -24,6 +22,7 @@ export async function sendContactRequestEmail({
   message: string
   dashboardUrl: string
 }) {
+  const resend = new Resend(process.env.RESEND_API_KEY)
   await resend.emails.send({
     from: 'GRGeetar <noreply@grgeetar.com>',
     to: teacherEmail,
