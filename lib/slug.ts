@@ -14,7 +14,7 @@ export async function uniqueSlug(
   const base = generateSlug(name, city)
   let slug = base
   let counter = 2
-  while (true) {
+  while (counter <= 100) {
     const { data } = await supabase
       .from('teacher_profiles')
       .select('slug')
@@ -24,4 +24,5 @@ export async function uniqueSlug(
     slug = `${base}-${counter}`
     counter++
   }
+  throw new Error(`Could not generate unique slug for "${base}" after 100 attempts`)
 }
