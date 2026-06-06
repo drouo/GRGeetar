@@ -143,11 +143,7 @@
   --grgeetar-green: #10b981;
 }
 
-* { box-sizing: border-box; }
-
 body {
-  background: var(--background);
-  color: var(--text-primary);
   font-family: var(--font-inter), sans-serif;
   -webkit-font-smoothing: antialiased;
 }
