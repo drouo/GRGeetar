@@ -12,8 +12,9 @@ export async function POST(req: NextRequest) {
   if (!message?.trim()) return NextResponse.json({ error: 'Message is required' }, { status: 400 })
 
   const { data: studentProfile } = await supabase
-    .from('profiles').select('id, name').eq('user_id', user.id).single()
+    .from('profiles').select('id, name, role').eq('user_id', user.id).single()
   if (!studentProfile) return NextResponse.json({ error: 'Complete your profile first' }, { status: 400 })
+  if (studentProfile.role !== 'student') return NextResponse.json({ error: 'Only students can send lesson requests' }, { status: 403 })
 
   const { data: teacherProfile } = await supabase
     .from('profiles').select('id, name, user_id').eq('id', teacherProfileId).single()
